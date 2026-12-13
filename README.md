@@ -59,5 +59,5 @@ Evaluated with `length_threshold = 69` and `rmse_threshold = 0.0335` against Gen
 ### Main Takeaway & Next Steps
 
 Sensitivity and specificity are consistently high across prokaryotic genomes, while precision remains below 30% under the default threshold because real non-coding regions do not follow uniform random DNA statistics and exhibit their own compositional biases. Potential improvements include:
-- **Iterative bootstrapping:** Use a strict initial RMSE threshold (where precision reaches `0.856`) to extract a high-purity seed set of coding genes from an unannotated genome, recompute organism-specific frequencies and thresholds, and iterate.
+- **Iterative bootstrapping:** Use a strict initial RMSE threshold to extract a high-purity seed set of coding genes from an unannotated genome, recompute organism-specific frequencies and thresholds, and iterate.
 - **Dual-reference scoring:** Model both coding and non-coding amino acid distributions and score each ORF against both references.
