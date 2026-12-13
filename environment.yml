@@ -1,0 +1,12 @@
+name: prokaryotic-orf-classifier
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.13
+  - numpy=2.2
+  - matplotlib=3.10
+  - seaborn=0.13
+  - biopython=1.85
+  - jupyterlab=4.3
+  - ipykernel=6.29
