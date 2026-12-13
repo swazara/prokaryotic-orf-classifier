@@ -20,47 +20,7 @@ A two-stage sequence analysis pipeline that scans prokaryotic DNA across all six
    - Filters short ORFs by length first, then evaluates amino acid composition RMSE against the *E. coli* reference.
    - Evaluates predictions against annotated GenBank CDS intervals using a strand-sorted `bisect` index (counting a CDS as detected at $\ge 50\%$ overlap).
 
----
-
-## Project Structure
-
-```text
-prokaryotic-orf-classifier/
-├── README.md
-├── environment.yml
-├── .gitignore
-├── data/
-│   ├── genomes/
-│   │   ├── B_Subtilis_168.gbff          # Bacillus subtilis subsp. subtilis str. 168 (AL009126.3)
-│   │   ├── E_Coli_Sakai.gbff            # Escherichia coli O157:H7 str. Sakai (BA000007.3)
-│   │   └── S_Typhimurium_LT2.gbff       # Salmonella enterica serovar Typhimurium LT2 (AE006468.2)
-│   └── proteomes/
-│       ├── UP000000625_83333.fasta      # E. coli K-12 reference proteome (UniProt)
-│       └── uniprotkb_proteome_UP000001570_2026_08_18.fasta  # B. subtilis 168 proteome (UniProt)
-├── notebooks/
-│   └── orf_coding_classifier.ipynb      # Full analysis, threshold calibration, and genome evaluation
-└── src/
-    ├── __init__.py
-    ├── sequences.py                     # Sequence generators, 6-frame extraction, translation, ORF search, FASTA I/O
-    ├── distributions.py                 # Amino acid frequencies, RMSE, theoretical & empirical plots
-    ├── classifier.py                    # Threshold optimization, 2-stage peptide classifier, 6-frame scanner
-    └── evaluation.py                    # GenBank parser, interval-indexed evaluator, confusion matrix
-```
-
----
-
 ## Environment Setup
-
-### Option A: Conda (recommended)
-
-Create and activate the Python 3.13 environment defined in [`environment.yml`](environment.yml):
-
-```bash
-conda env create -f environment.yml
-conda activate prokaryotic-orf-classifier
-```
-
-### Option B: Without Conda
 
 Requires Python 3.13+ with the following packages installed (`numpy~=2.2`, `matplotlib~=3.10`, `seaborn~=0.13`, `biopython~=1.85`, `jupyterlab~=4.3`):
 
@@ -68,7 +28,14 @@ Requires Python 3.13+ with the following packages installed (`numpy~=2.2`, `matp
 pip install "numpy~=2.2" "matplotlib~=3.10" "seaborn~=0.13" "biopython~=1.85" "jupyterlab~=4.3"
 ```
 
-### Run the notebook
+For an easier option there is an environment already defined for Conda [`environment.yml`](environment.yml):
+
+```bash
+conda env create -f environment.yml
+conda activate prokaryotic-orf-classifier
+```
+
+## Run the notebook
 
 From the repository root:
 
@@ -78,7 +45,7 @@ jupyter lab notebooks/orf_coding_classifier.ipynb
 
 ---
 
-## Key Results (Two-Stage Scanner)
+## Results (Simple Two-Stage Scanner)
 
 Evaluated with `length_threshold = 69` and `rmse_threshold = 0.0335` against GenBank CDS annotations:
 
